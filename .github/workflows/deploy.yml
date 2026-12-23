@@ -1,5 +1,5 @@
-# Publishes the site as it is in the repository. The default Pages deploy gives up after 10 minutes, which GitHub's
-# publishing queue has exceeded, so this waits up to 30.
+# Publishes the site as it is in the repository.
+# The deploy step waits up to 10 minutes, the most GitHub allows.
 name: Deploy to GitHub Pages
 on:
   push:
@@ -24,7 +24,33 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # GitHub can confirm an upload before its artifact listing shows it, and deploy-pages reads that listing once and
+      # fails if the site is not there (github.com/actions/deploy-pages/issues/451). So wait for that same listing.
+      - name: Wait until the upload is listed
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const token = process.env.ACTIONS_RUNTIME_TOKEN;
+            const claims = JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString());
+            const [, run, job] = claims.scp.split(' ').find((s) => s.startsWith('Actions.Results:')).split(':');
+            const url = new URL('/twirp/github.actions.results.api.v1.ArtifactService/ListArtifacts', process.env.ACTIONS_RESULTS_URL);
+            const start = Date.now();
+            let hits = 0;                                  // three in a row, in case one server is behind another
+            while (hits < 3) {
+              if (Date.now() - start > 300000) return core.setFailed('The upload was not listed within 5 minutes.');
+              let names = [];
+              try {
+                const r = await fetch(url, { method: 'POST',
+                  headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+                  body: JSON.stringify({ workflow_run_backend_id: run, workflow_job_run_backend_id: job }) });
+                if (r.ok) names = ((await r.json()).artifacts || []).map((a) => a.name);
+                else core.info(`listing: HTTP ${r.status}`);
+              } catch (e) { core.info(`listing: ${e.message}`); }
+              hits = names.includes('github-pages') ? hits + 1 : 0;
+              core.info(`${((Date.now() - start) / 1000).toFixed(1)} s: ${hits ? 'listed' : 'not listed yet'}`);
+              if (hits < 3) await new Promise((r) => setTimeout(r, hits ? 1000 : 3000));
+            }
       - id: deployment
         uses: actions/deploy-pages@v4
         with:
-          timeout: 1800000
+          timeout: 600000

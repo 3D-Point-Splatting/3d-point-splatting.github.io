@@ -237,13 +237,13 @@
     @media (hover: hover) { .rel-links a:hover { background: var(--mark); color: #fff; } .rel-links a:hover svg { opacity: 1; } }
     .rel-narrow, .rel-reel { display: none; }
     @media (max-width: 720px) {
-      /* phones: a reel, one card at a time with the next showing at the edge; related.js adds the bars and moves it on.
+      /* phones: a reel, one card at a time, centred, its neighbours showing at the edges; related.js adds the bars and moves it on.
          The fullest card sets the height; the notes are the short phone ones, shown whole. */
-      .rel-list { flex-direction: row; gap: 12px; margin: 0 -1.5rem; padding: 2px 1.5rem 6px; overflow-x: auto; overscroll-behavior-x: contain;
-        scroll-snap-type: x mandatory; scroll-padding-inline: 1.5rem; scrollbar-width: none; }
+      .rel-list { flex-direction: row; gap: 12px; margin: 0 -1.5rem; padding: 2px calc((100vw - min(300px, 100vw - 76px)) / 2) 6px; overflow-x: auto; overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory; scrollbar-width: none; }
       .rel-list::-webkit-scrollbar { display: none; }
       .rel-entry { flex: 0 0 min(300px, calc(100vw - 76px)); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; min-height: 0;
-        scroll-snap-align: start; scroll-snap-stop: always; transition: opacity 320ms ease, box-shadow 180ms ease; }
+        scroll-snap-align: center; scroll-snap-stop: always; transition: opacity 320ms ease, box-shadow 180ms ease; }
       .is-reel .rel-entry:not(.is-now) { opacity: .5; }
       .rel-venue { left: 50%; top: 9px; }
       /* 16:9 held open by padding: Safari gives a stretched grid item with an aspect-ratio and nothing in flow no size */
