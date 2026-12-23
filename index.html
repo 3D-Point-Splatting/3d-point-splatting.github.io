@@ -205,31 +205,79 @@
     /* Related Work: the tiles of the author's personal page (layout, type and links as there), on this page's palette */
     :root, :root[data-theme="light"] { --mark: #b31b1b; --rel-shadow: 0 1px 2px rgba(23, 22, 26, .04); --rel-shadow-2: 0 4px 14px rgba(23, 22, 26, .07); }
     :root[data-theme="dark"] { --mark: #e05252; --rel-shadow: 0 1px 3px rgba(0, 0, 0, .34); --rel-shadow-2: 0 6px 20px rgba(0, 0, 0, .5); }
-    .rel-list { display: flex; flex-direction: column; gap: 14px; }
-    .rel-entry { position: relative; display: grid; grid-template-columns: 188px minmax(0, 1fr); column-gap: 16px; padding: 12px;
+    .rel-list { display: flex; flex-direction: column; gap: 16px; }
+    .rel-entry { position: relative; display: grid; grid-template-columns: 188px minmax(0, 1fr); column-gap: 16px; min-height: 156px;
       background: var(--card-bg); border-radius: 10px; box-shadow: var(--rel-shadow); overflow: hidden; transition: box-shadow 180ms ease, transform 180ms ease; }
     @media (hover: hover) { .rel-entry:hover { box-shadow: var(--rel-shadow-2); transform: translateY(-1px); } }
-    .rel-venue { position: absolute; top: 0; left: 0; z-index: 3; padding: 4px 9px; border-radius: 0 0 5px 0; background: var(--card-bg);
-      font-size: 14px; font-weight: 700; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; color: var(--mark); pointer-events: none; }
-    .rel-fig { position: relative; align-self: stretch; min-height: 120px; border-radius: 10px; overflow: hidden; background: var(--card-bg); }
+    /* the venue floats on the figure as a frosted pill, clear of its top edge */
+    .rel-venue { position: absolute; top: 8px; left: 94px; z-index: 3; transform: translateX(-50%); height: 20.5px; padding: 0 9.4px; border-radius: 999px;
+      background: color-mix(in srgb, var(--card-bg) 78%, transparent); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+      font-size: 13px; font-weight: 700; line-height: 20.5px; letter-spacing: .07em; text-indent: .07em; white-space: nowrap; text-transform: uppercase; color: var(--mark); pointer-events: none; }
+    /* the figure runs the tile's full height, edge to edge */
+    .rel-fig { position: relative; align-self: stretch; overflow: hidden; background: var(--card-bg); }
     .rel-fig video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; z-index: 1; transition: opacity 220ms ease; }
     .rel-fig video.is-active { opacity: 1; z-index: 2; }
     .rel-fig video.is-leaving { opacity: 1; transition: none; }
-    .rel-title { display: block; margin-bottom: 4px; font-size: 15px; font-weight: 600; line-height: 1.42; color: var(--fg); text-decoration: none; }
+    /* two lines of title, three shared by authors and note, one of links: every tile is one height */
+    .rel-body { display: flex; flex-direction: column; justify-content: center; padding: 8px 12px 8px 0; }
+    .rel-title { display: block; margin-bottom: 4px; color: var(--fg); text-decoration: none; }
+    .rel-lead, .rel-rest { display: block; }
+    .rel-lead { font-size: 17px; font-weight: 650; line-height: 22px; letter-spacing: -.012em; }
+    .rel-rest { font-size: 14px; font-weight: 500; line-height: 20px; }
+    .rel-colon { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .rel-title:hover { color: var(--mark); }
-    .rel-authors { margin: 0 0 6px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
-    .rel-authors strong { font-weight: 600; color: var(--fg); }
+    .rel-authors { margin: 0 0 4px; font-size: 13.5px; line-height: 1.5; color: var(--fg); }
     .rel-authors a { color: inherit; text-decoration: none; }
     .rel-authors a:hover { color: var(--mark); }
-    .rel-note { margin: 0 0 10px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
-    .rel-links { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
-    .rel-links a { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; background: var(--chip-bg); border-radius: 5px; color: var(--muted); text-decoration: none; }
-    .rel-links a svg { width: 12px; height: 12px; flex: none; opacity: .75; transform: translateY(1px); }
+    .rel-note { margin: 0 0 5px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+    /* link tiles: the 12px icon sets the margin, the same on every side */
+    .rel-links { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; line-height: 18px; }
+    .rel-links a { display: inline-flex; align-items: center; gap: 6px; padding: 2.5px 6px 3.5px; background: var(--chip-bg); border-radius: 6px; color: var(--muted); text-decoration: none; }
+    .rel-links a svg { width: 12px; height: 12px; flex: none; opacity: .75; transform: translateY(.5px); }
     @media (hover: hover) { .rel-links a:hover { background: var(--mark); color: #fff; } .rel-links a:hover svg { opacity: 1; } }
+    .rel-narrow, .rel-reel { display: none; }
     @media (max-width: 720px) {
-      .rel-entry { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
-      .rel-fig { aspect-ratio: 16 / 9; min-height: 0; }
+      /* phones: a reel, one card at a time with the next showing at the edge; related.js adds the bars and moves it on.
+         The fullest card sets the height; the notes are the short phone ones, shown whole. */
+      .rel-list { flex-direction: row; gap: 12px; margin: 0 -1.5rem; padding: 2px 1.5rem 6px; overflow-x: auto; overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory; scroll-padding-inline: 1.5rem; scrollbar-width: none; }
+      .rel-list::-webkit-scrollbar { display: none; }
+      .rel-entry { flex: 0 0 min(300px, calc(100vw - 76px)); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; min-height: 0;
+        scroll-snap-align: start; scroll-snap-stop: always; transition: opacity 320ms ease, box-shadow 180ms ease; }
+      .is-reel .rel-entry:not(.is-now) { opacity: .5; }
+      .rel-venue { left: 50%; top: 9px; }
+      .rel-fig { aspect-ratio: 16 / 9; }
+      .rel-body { justify-content: flex-start; padding: 11px 14px 13px; }
+      .rel-title { font-size: 15px; font-weight: 600; line-height: 19px; letter-spacing: -.008em; }
+      .rel-lead, .rel-rest { display: inline; font: inherit; letter-spacing: inherit; }
+      .rel-colon { position: static; clip-path: none; }
+      .rel-wide { display: none; }
+      .rel-narrow { display: inline; }
+      .rel-authors { font-size: 12.5px; line-height: 19px; }
+      .rel-notebox { flex: 1 1 auto; }
+      .rel-note { margin: 0; font-size: 13px; line-height: 19px; }
+      .rel-links { flex-wrap: nowrap; justify-content: center; margin-top: 9px; }
+      .rel-links a { position: relative; padding: 4.5px 10px 5.5px; color: var(--mark); font-weight: 500; }
+      .rel-links a::after { content: ""; position: absolute; inset: -8px -3px; }
+      .rel-links a svg { display: none; }
+      .rel-links.many { gap: 5px; }
+      .rel-links.many a { padding-inline: 6px; }
+      /* one bar per card, filling as its turn runs, and a pause button */
+      .rel-reel { display: flex; align-items: center; gap: 4px; height: 44px; margin-top: 2px; }
+      .rel-bars { flex: 1; display: flex; gap: 5px; }
+      .rel-bar { flex: 1; min-width: 0; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; align-items: center; }
+      .rel-bar i { display: block; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--muted) 35%, transparent); overflow: hidden; }
+      .rel-bar b { display: block; height: 100%; border-radius: 2px; background: var(--mark); transform: scaleX(0); transform-origin: 0 50%; }
+      .rel-bar.is-past b { transform: none; }
+      .rel-play { flex: none; width: 44px; height: 44px; margin-right: -13px; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; display: grid; place-items: center; }
+      .rel-play svg { width: 18px; height: 18px; }
+      .rel-play .i-play, .rel-reel.is-held .i-pause { display: none; }
+      .rel-reel.is-held .i-play { display: block; }
+      .is-nudging .rel-entry { animation: rel-nudge 900ms ease 1; }
     }
+    @keyframes rel-nudge { 0%, 100% { transform: none; } 45% { transform: translateX(-44px); } }
+    @media (max-width: 345px) { .rel-links.many { gap: 3px; } .rel-links.many a { padding-inline: 3px; font-size: 11px; } }
+    @media (prefers-reduced-motion: reduce) { .is-nudging .rel-entry { animation: none; } .rel-entry { transition: none; } }
     /* viewer hint card (as on the Shape from Radar page): shown until the first gesture, never takes the pointer */
     .pane-hint { position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center;
       background: color-mix(in srgb, var(--tile-bg) 45%, transparent); pointer-events: none; transition: opacity 350ms ease; }
@@ -402,24 +450,24 @@
 
 <section class="hero">
   <div class="hero-body">
-    <div class="container is-max-desktop">
+    <div class="container is-max-widescreen">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">3D Point Splatting for mmWave Radar Novel View Synthesis</h1>
+          <h1 class="title is-2 publication-title">3D Point Splatting for mmWave Radar Novel View Synthesis</h1>
           <div class="is-size-4 publication-authors" style="margin-bottom: 0.75rem;">
             <span class="venue-badge">NeurIPS 2026</span>
           </div>
           <div class="is-size-5 publication-authors">
             <span class="author-block">
-              <a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">Adnan Armouti</a><sup>1</sup><a class="orcid-link" href="https://orcid.org/0000-0002-4448-3089" target="_blank" rel="noopener" aria-label="ORCID"><i class="fab fa-orcid"></i></a>,</span>
+              <a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">Adnan Armouti</a><a class="orcid-link" href="https://orcid.org/0000-0002-4448-3089" target="_blank" rel="noopener" aria-label="ORCID"><i class="fab fa-orcid"></i></a>,</span>
             <span class="author-block">
-              <a href="https://adamgao1996.github.io" target="_blank" rel="noopener">Yixuan Gao</a><sup>1</sup><a class="orcid-link" href="https://orcid.org/0000-0003-1778-3104" target="_blank" rel="noopener" aria-label="ORCID"><i class="fab fa-orcid"></i></a>,</span>
+              <a href="https://adamgao1996.github.io" target="_blank" rel="noopener">Yixuan Gao</a><a class="orcid-link" href="https://orcid.org/0000-0003-1778-3104" target="_blank" rel="noopener" aria-label="ORCID"><i class="fab fa-orcid"></i></a>,</span>
             <span class="author-block">
-              <a href="https://rajalakshminandakumar.com/" target="_blank" rel="noopener">Rajalakshmi Nandakumar</a><sup>1</sup><a class="orcid-link" href="https://orcid.org/0000-0002-1601-148X" target="_blank" rel="noopener" aria-label="ORCID"><i class="fab fa-orcid"></i></a></span>
+              <a href="https://rajalakshminandakumar.com/" target="_blank" rel="noopener">Rajalakshmi Nandakumar</a><a class="orcid-link" href="https://orcid.org/0000-0002-1601-148X" target="_blank" rel="noopener" aria-label="ORCID"><i class="fab fa-orcid"></i></a></span>
           </div>
 
           <div class="is-size-5 publication-authors">
-            <span class="author-block"><sup>1</sup>Cornell Tech, New York, NY, USA</span>
+            <span class="author-block">Cornell Tech, New York, NY, USA</span>
           </div>
 
           <div class="column has-text-centered">
@@ -724,30 +772,30 @@ url={https://openreview.net/forum?id=d7DxwkjIJi}
       <span class="rel-venue">Preprint 2026</span>
       <div class="rel-fig"><video class="rel-clip is-active" data-light="./static/related/sfr/sfr_a_capture_light.mp4" data-dark="./static/related/sfr/sfr_a_capture_dark.mp4" data-light-poster="./static/related/sfr/sfr_a_capture_light_poster.jpg" data-dark-poster="./static/related/sfr/sfr_a_capture_dark_poster.jpg" src="./static/related/sfr/sfr_a_capture_light.mp4" poster="./static/related/sfr/sfr_a_capture_light_poster.jpg" width="476" height="400" style="aspect-ratio:476 / 400" muted playsinline preload="metadata" aria-hidden="true"></video><video class="rel-clip" data-light="./static/related/sfr/sfr_b_geometry_light.mp4" data-dark="./static/related/sfr/sfr_b_geometry_dark.mp4" data-light-poster="./static/related/sfr/sfr_b_geometry_light_poster.jpg" data-dark-poster="./static/related/sfr/sfr_b_geometry_dark_poster.jpg" src="./static/related/sfr/sfr_b_geometry_light.mp4" poster="./static/related/sfr/sfr_b_geometry_light_poster.jpg" width="476" height="400" style="aspect-ratio:476 / 400" muted playsinline preload="metadata" aria-hidden="true"></video></div>
       <div class="rel-body">
-        <a class="rel-title" href="https://shape-from-radar.github.io/" target="_blank" rel="noopener">Shape from Radar: Panoramic Point Splatting for 3D Geometry and Novel Views from Rotating mmWave Radar Apertures</a>
-        <p class="rel-authors"><a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">Adnan Armouti</a>, <a href="https://rajalakshminandakumar.com/" target="_blank" rel="noopener">Rajalakshmi Nandakumar</a></p>
-        <p class="rel-note">The first splatting renderer for raw rotating radar: our method recovers 3D geometry and synthesizes novel views.</p>
-        <nav class="rel-links"><a href="https://shape-from-radar.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8 8 0 0 1 18.9 8ZM12 4.04c.64.93 1.19 2.2 1.5 3.96h-3c.31-1.76.86-3.03 1.5-3.96ZM4.26 14a8 8 0 0 1 0-4h3.38a16.6 16.6 0 0 0 0 4Zm.84 2h2.95c.32 1.3.78 2.5 1.38 3.56A8 8 0 0 1 5.1 16Zm2.95-8H5.1a8 8 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.05 8ZM12 19.96c-.64-.93-1.19-2.2-1.5-3.96h3c-.31 1.76-.86 3.03-1.5 3.96ZM13.8 14h-3.6a14.4 14.4 0 0 1 0-4h3.6a14.4 14.4 0 0 1 0 4Zm.77 5.56c.6-1.06 1.06-2.26 1.38-3.56h2.95a8 8 0 0 1-4.33 3.56ZM16.36 14a16.6 16.6 0 0 0 0-4h3.38a8 8 0 0 1 0 4Z"/></svg>project page</a></nav>
+        <a class="rel-title" href="https://shape-from-radar.github.io/" target="_blank" rel="noopener"><span class="rel-lead">Shape from Radar<span class="rel-colon">:</span></span> <span class="rel-rest">Panoramic Point Splatting for 3D Geometry and Novel Views from Rotating mmWave Radar Apertures</span></a>
+        <p class="rel-authors"><span class="rel-wide"><a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">Adnan Armouti</a>, <a href="https://rajalakshminandakumar.com/" target="_blank" rel="noopener">Rajalakshmi Nandakumar</a></span><span class="rel-narrow"><a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">A. Armouti</a>, <a href="https://rajalakshminandakumar.com/" target="_blank" rel="noopener">R. Nandakumar</a></span></p>
+        <div class="rel-notebox"><p class="rel-note"><span class="rel-wide">The first splatting renderer for raw rotating radar: oriented points carrying position, normal and material render complex returns through the radar's own image formation, recovering 3D geometry and synthesizing novel views.</span><span class="rel-narrow">The first splatting renderer for raw rotating radar: our method recovers 3D geometry and synthesizes novel views.</span></p></div>
+        <nav class="rel-links"><a href="https://shape-from-radar.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8 8 0 0 1 18.9 8ZM12 4.04c.64.93 1.19 2.2 1.5 3.96h-3c.31-1.76.86-3.03 1.5-3.96ZM4.26 14a8 8 0 0 1 0-4h3.38a16.6 16.6 0 0 0 0 4Zm.84 2h2.95c.32 1.3.78 2.5 1.38 3.56A8 8 0 0 1 5.1 16Zm2.95-8H5.1a8 8 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.05 8ZM12 19.96c-.64-.93-1.19-2.2-1.5-3.96h3c-.31 1.76-.86 3.03-1.5 3.96ZM13.8 14h-3.6a14.4 14.4 0 0 1 0-4h3.6a14.4 14.4 0 0 1 0 4Zm.77 5.56c.6-1.06 1.06-2.26 1.38-3.56h2.95a8 8 0 0 1-4.33 3.56ZM16.36 14a16.6 16.6 0 0 0 0-4h3.38a8 8 0 0 1 0 4Z"/></svg><span class="rel-wide">project page</span><span class="rel-narrow">project</span></a><a href="https://arxiv.org/abs/2612.37699" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 2 4.5 4.5H14ZM8 13h8v1.5H8Zm0 3.5h8V18H8Z"/></svg>paper</a></nav>
       </div>
     </article>
     <article class="rel-entry">
       <span class="rel-venue">Preprint 2026</span>
       <div class="rel-fig"><video class="rel-clip is-active" data-light="./static/related/4dps/4dps_a_scene_light.mp4" data-dark="./static/related/4dps/4dps_a_scene_dark.mp4" data-light-poster="./static/related/4dps/4dps_a_scene_light_poster.jpg" data-dark-poster="./static/related/4dps/4dps_a_scene_dark_poster.jpg" src="./static/related/4dps/4dps_a_scene_light.mp4" poster="./static/related/4dps/4dps_a_scene_light_poster.jpg" width="476" height="400" style="aspect-ratio:476 / 400" muted playsinline preload="metadata" aria-hidden="true"></video><video class="rel-clip" data-light="./static/related/4dps/4dps_b_md_light.mp4" data-dark="./static/related/4dps/4dps_b_md_dark.mp4" data-light-poster="./static/related/4dps/4dps_b_md_light_poster.jpg" data-dark-poster="./static/related/4dps/4dps_b_md_dark_poster.jpg" src="./static/related/4dps/4dps_b_md_light.mp4" poster="./static/related/4dps/4dps_b_md_light_poster.jpg" width="476" height="400" style="aspect-ratio:476 / 400" muted playsinline preload="metadata" aria-hidden="true"></video></div>
       <div class="rel-body">
-        <a class="rel-title" href="https://4d-point-splatting.github.io/" target="_blank" rel="noopener">4D Point Splatting for mmWave Radar Micro-Doppler Differentiable Rendering and Novel Motion Synthesis</a>
-        <p class="rel-authors"><a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">Adnan Armouti</a>, <a href="https://thooomasqian.github.io/" target="_blank" rel="noopener">Guanyue Qian</a>, <a href="https://rajalakshminandakumar.com/" target="_blank" rel="noopener">Rajalakshmi Nandakumar</a></p>
-        <p class="rel-note">The first differentiable point splatting renderer to fit a moving person to a real radar capture: points carrying material, normal and velocity splat into range and Doppler bins, so the micro-Doppler matches the recording.</p>
-        <nav class="rel-links"><a href="https://4d-point-splatting.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8 8 0 0 1 18.9 8ZM12 4.04c.64.93 1.19 2.2 1.5 3.96h-3c.31-1.76.86-3.03 1.5-3.96ZM4.26 14a8 8 0 0 1 0-4h3.38a16.6 16.6 0 0 0 0 4Zm.84 2h2.95c.32 1.3.78 2.5 1.38 3.56A8 8 0 0 1 5.1 16Zm2.95-8H5.1a8 8 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.05 8ZM12 19.96c-.64-.93-1.19-2.2-1.5-3.96h3c-.31 1.76-.86 3.03-1.5 3.96ZM13.8 14h-3.6a14.4 14.4 0 0 1 0-4h3.6a14.4 14.4 0 0 1 0 4Zm.77 5.56c.6-1.06 1.06-2.26 1.38-3.56h2.95a8 8 0 0 1-4.33 3.56ZM16.36 14a16.6 16.6 0 0 0 0-4h3.38a8 8 0 0 1 0 4Z"/></svg>project page</a><a href="https://arxiv.org/abs/2611.08342" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 2 4.5 4.5H14ZM8 13h8v1.5H8Zm0 3.5h8V18H8Z"/></svg>paper</a></nav>
+        <a class="rel-title" href="https://4d-point-splatting.github.io/" target="_blank" rel="noopener"><span class="rel-lead">4D Point Splatting</span> <span class="rel-rest">for mmWave Radar Micro-Doppler Differentiable Rendering and Novel Motion Synthesis</span></a>
+        <p class="rel-authors"><span class="rel-wide"><a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">Adnan Armouti</a>, <a href="https://thooomasqian.github.io/" target="_blank" rel="noopener">Guanyue Qian</a>, <a href="https://rajalakshminandakumar.com/" target="_blank" rel="noopener">Rajalakshmi Nandakumar</a></span><span class="rel-narrow"><a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">A. Armouti</a>, <a href="https://thooomasqian.github.io/" target="_blank" rel="noopener">G. Qian</a>, <a href="https://rajalakshminandakumar.com/" target="_blank" rel="noopener">R. Nandakumar</a></span></p>
+        <div class="rel-notebox"><p class="rel-note"><span class="rel-wide">The first differentiable point splatting renderer to fit a moving person to a real radar capture: points carrying material, normal and velocity splat into range and Doppler bins, so the micro-Doppler matches the recording.</span><span class="rel-narrow">The first differentiable point splatting renderer to fit a moving person to a real radar capture.</span></p></div>
+        <nav class="rel-links"><a href="https://4d-point-splatting.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8 8 0 0 1 18.9 8ZM12 4.04c.64.93 1.19 2.2 1.5 3.96h-3c.31-1.76.86-3.03 1.5-3.96ZM4.26 14a8 8 0 0 1 0-4h3.38a16.6 16.6 0 0 0 0 4Zm.84 2h2.95c.32 1.3.78 2.5 1.38 3.56A8 8 0 0 1 5.1 16Zm2.95-8H5.1a8 8 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.05 8ZM12 19.96c-.64-.93-1.19-2.2-1.5-3.96h3c-.31 1.76-.86 3.03-1.5 3.96ZM13.8 14h-3.6a14.4 14.4 0 0 1 0-4h3.6a14.4 14.4 0 0 1 0 4Zm.77 5.56c.6-1.06 1.06-2.26 1.38-3.56h2.95a8 8 0 0 1-4.33 3.56ZM16.36 14a16.6 16.6 0 0 0 0-4h3.38a8 8 0 0 1 0 4Z"/></svg><span class="rel-wide">project page</span><span class="rel-narrow">project</span></a><a href="https://arxiv.org/abs/2611.08342" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 2 4.5 4.5H14ZM8 13h8v1.5H8Zm0 3.5h8V18H8Z"/></svg>paper</a></nav>
       </div>
     </article>
     <article class="rel-entry">
       <span class="rel-venue">ECCV 2026</span>
       <div class="rel-fig"><video class="rel-clip is-active" data-light="./static/related/mmir/mmir_a_raytrace.mp4" data-dark="./static/related/mmir/mmir_a_raytrace_dark.mp4" data-light-poster="./static/related/mmir/mmir_a_raytrace_poster.jpg" data-dark-poster="./static/related/mmir/mmir_a_raytrace_dark_poster.jpg" src="./static/related/mmir/mmir_a_raytrace.mp4" poster="./static/related/mmir/mmir_a_raytrace_poster.jpg" width="476" height="400" style="aspect-ratio:476 / 400" muted playsinline preload="metadata" aria-hidden="true"></video><video class="rel-clip" data-light="./static/related/mmir/mmir_b_dense.mp4" data-dark="./static/related/mmir/mmir_b_dense_dark.mp4" data-light-poster="./static/related/mmir/mmir_b_dense_poster.jpg" data-dark-poster="./static/related/mmir/mmir_b_dense_dark_poster.jpg" src="./static/related/mmir/mmir_b_dense.mp4" poster="./static/related/mmir/mmir_b_dense_poster.jpg" width="476" height="400" style="aspect-ratio:476 / 400" muted playsinline preload="metadata" aria-hidden="true"></video></div>
       <div class="rel-body">
-        <a class="rel-title" href="https://mmwave-inverse-rendering.github.io/" target="_blank" rel="noopener">mmIR: Frequency-Space Inverse Rendering for 3D Millimeter-Wave Radar ADC Synthesis</a>
-        <p class="rel-authors"><a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">Adnan Armouti</a>, <a href="https://adamgao1996.github.io/" target="_blank" rel="noopener">Yixuan Gao</a>, <a href="https://rajalakshminandakumar.com/" target="_blank" rel="noopener">Rajalakshmi Nandakumar</a></p>
-        <p class="rel-note">The first FMCW radar inverse renderer that fits a differentiable, physics-based ray tracing forward model to real captures, then re-renders from dense virtual apertures to synthesise high-resolution 3D radar data.</p>
-        <nav class="rel-links"><a href="https://mmwave-inverse-rendering.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8 8 0 0 1 18.9 8ZM12 4.04c.64.93 1.19 2.2 1.5 3.96h-3c.31-1.76.86-3.03 1.5-3.96ZM4.26 14a8 8 0 0 1 0-4h3.38a16.6 16.6 0 0 0 0 4Zm.84 2h2.95c.32 1.3.78 2.5 1.38 3.56A8 8 0 0 1 5.1 16Zm2.95-8H5.1a8 8 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.05 8ZM12 19.96c-.64-.93-1.19-2.2-1.5-3.96h3c-.31 1.76-.86 3.03-1.5 3.96ZM13.8 14h-3.6a14.4 14.4 0 0 1 0-4h3.6a14.4 14.4 0 0 1 0 4Zm.77 5.56c.6-1.06 1.06-2.26 1.38-3.56h2.95a8 8 0 0 1-4.33 3.56ZM16.36 14a16.6 16.6 0 0 0 0-4h3.38a8 8 0 0 1 0 4Z"/></svg>project page</a><a href="https://doi.org/10.1007/978-3-032-37359-5_9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 2 4.5 4.5H14ZM8 13h8v1.5H8Zm0 3.5h8V18H8Z"/></svg>paper</a><a href="https://github.com/adnan-armouti/mmWave-Inverse-Rendering" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>code</a><a href="https://www.youtube.com/watch?v=UjcEwDx3bns" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6Z"/></svg>video</a><a href="https://drive.google.com/file/d/1E5c7vM5N7udhou3jiCmoKmwWtcAGs6Rg/view?usp=sharing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 14H4l3.5-4.5 2.5 3L13.5 12Zm-11-7.5a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5Z"/></svg>poster</a></nav>
+        <a class="rel-title" href="https://mmwave-inverse-rendering.github.io/" target="_blank" rel="noopener"><span class="rel-lead">mmIR<span class="rel-colon">:</span></span> <span class="rel-rest">Frequency-Space Inverse Rendering for 3D Millimeter-Wave Radar ADC Synthesis</span></a>
+        <p class="rel-authors"><span class="rel-wide"><a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">Adnan Armouti</a>, <a href="https://adamgao1996.github.io/" target="_blank" rel="noopener">Yixuan Gao</a>, <a href="https://rajalakshminandakumar.com/" target="_blank" rel="noopener">Rajalakshmi Nandakumar</a></span><span class="rel-narrow"><a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">A. Armouti</a>, <a href="https://adamgao1996.github.io/" target="_blank" rel="noopener">Y. Gao</a>, <a href="https://rajalakshminandakumar.com/" target="_blank" rel="noopener">R. Nandakumar</a></span></p>
+        <div class="rel-notebox"><p class="rel-note"><span class="rel-wide">The first FMCW radar inverse renderer that fits a differentiable, physics-based ray tracing forward model to real captures, then re-renders from dense virtual apertures to synthesise high-resolution 3D radar data.</span><span class="rel-narrow">The first FMCW radar inverse renderer that fits a differentiable, physics-based ray tracing model to real captures, then re-renders high-resolution 3D radar data.</span></p></div>
+        <nav class="rel-links many"><a href="https://mmwave-inverse-rendering.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8 8 0 0 1 18.9 8ZM12 4.04c.64.93 1.19 2.2 1.5 3.96h-3c.31-1.76.86-3.03 1.5-3.96ZM4.26 14a8 8 0 0 1 0-4h3.38a16.6 16.6 0 0 0 0 4Zm.84 2h2.95c.32 1.3.78 2.5 1.38 3.56A8 8 0 0 1 5.1 16Zm2.95-8H5.1a8 8 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.05 8ZM12 19.96c-.64-.93-1.19-2.2-1.5-3.96h3c-.31 1.76-.86 3.03-1.5 3.96ZM13.8 14h-3.6a14.4 14.4 0 0 1 0-4h3.6a14.4 14.4 0 0 1 0 4Zm.77 5.56c.6-1.06 1.06-2.26 1.38-3.56h2.95a8 8 0 0 1-4.33 3.56ZM16.36 14a16.6 16.6 0 0 0 0-4h3.38a8 8 0 0 1 0 4Z"/></svg><span class="rel-wide">project page</span><span class="rel-narrow">project</span></a><a href="https://doi.org/10.1007/978-3-032-37359-5_9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 2 4.5 4.5H14ZM8 13h8v1.5H8Zm0 3.5h8V18H8Z"/></svg>paper</a><a href="https://github.com/adnan-armouti/mmWave-Inverse-Rendering" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>code</a><a href="https://www.youtube.com/watch?v=UjcEwDx3bns" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6Z"/></svg>video</a><a href="https://drive.google.com/file/d/1E5c7vM5N7udhou3jiCmoKmwWtcAGs6Rg/view?usp=sharing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 14H4l3.5-4.5 2.5 3L13.5 12Zm-11-7.5a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5Z"/></svg>poster</a></nav>
       </div>
     </article>
     </div>
@@ -909,7 +957,7 @@ url={https://openreview.net/forum?id=d7DxwkjIJi}
   })();
 </script>
 
-<script src="./static/js/related.js?v=1"></script>
+<script src="./static/js/related.js?v=4"></script>
 <script src="./static/js/bib_copy.js?v=1"></script>
 <script src="./static/js/viewer_hint.js?v=2"></script>
 <script type="module" src="./static/js/viewer.js?v=11"></script>
