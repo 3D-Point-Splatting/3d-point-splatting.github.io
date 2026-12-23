@@ -246,7 +246,9 @@
         scroll-snap-align: start; scroll-snap-stop: always; transition: opacity 320ms ease, box-shadow 180ms ease; }
       .is-reel .rel-entry:not(.is-now) { opacity: .5; }
       .rel-venue { left: 50%; top: 9px; }
-      .rel-fig { aspect-ratio: 16 / 9; }
+      /* 16:9 held open by padding: Safari gives a stretched grid item with an aspect-ratio and nothing in flow no size */
+      .rel-fig { width: 100%; }
+      .rel-fig::before { content: ""; display: block; padding-top: 56.25%; }
       .rel-body { justify-content: flex-start; padding: 11px 14px 13px; }
       .rel-title { font-size: 15px; font-weight: 600; line-height: 19px; letter-spacing: -.008em; }
       .rel-lead, .rel-rest { display: inline; font: inherit; letter-spacing: inherit; }
