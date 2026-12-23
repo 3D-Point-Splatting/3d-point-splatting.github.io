@@ -19,9 +19,6 @@
         rel="stylesheet">
 
   <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
   <!-- emoji favicon, identical to https://adnan-armouti.github.io -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
@@ -97,7 +94,7 @@
        gap the .section rule could not reach */
     .hero-body { padding-bottom: 1.5rem; }
     .section-title { text-align: center; margin-bottom: 1.4rem; }
-    .section-desc { max-width: 760px; margin: 0 auto 1.5rem; text-align: justify; color: var(--fg); font-size: 1rem; line-height: 1.6; }
+    .section-desc { max-width: none; margin: 0 auto 1.5rem; text-align: justify; color: var(--fg); font-size: 1rem; line-height: 1.6; }
     .section-desc.wide { max-width: none; }
     /* bulma sets strong{color:#363636}, which vanishes on the dark theme */
     .section-desc strong, .caption strong { color: var(--fg); }
@@ -197,6 +194,52 @@
     }
     #viewer-wrap { position: relative; width: 100%; aspect-ratio: 12 / 5; border-radius: 10px; overflow: hidden; background: var(--tile-bg); }
     #viewer-wrap canvas { width: 100% !important; height: 100% !important; display: block; }
+    /* BibTeX and Related Work: as on the Shape from Radar page (static/css/page.css there) */
+    :root, :root[data-theme="light"] { --chip-bg: #e9e9ee; }
+    :root[data-theme="dark"] { --chip-bg: #2c2d33; }
+    /* BibTeX */
+    .bib-wrap { position: relative; }
+    .bib-wrap pre { background: var(--card-bg); color: var(--fg); border-radius: 10px; padding: 1rem 1.2rem; font-size: 0.82rem; overflow-x: auto; white-space: pre-wrap; padding-right: 5rem; }
+    .bib-wrap code { background: transparent; color: inherit; padding: 0; }
+    #bib-copy { position: absolute; right: 0.6rem; top: 0.6rem; }
+    /* Related Work: the tiles of the author's personal page (layout, type and links as there), on this page's palette */
+    :root, :root[data-theme="light"] { --mark: #b31b1b; --rel-shadow: 0 1px 2px rgba(23, 22, 26, .04); --rel-shadow-2: 0 4px 14px rgba(23, 22, 26, .07); }
+    :root[data-theme="dark"] { --mark: #e05252; --rel-shadow: 0 1px 3px rgba(0, 0, 0, .34); --rel-shadow-2: 0 6px 20px rgba(0, 0, 0, .5); }
+    .rel-list { display: flex; flex-direction: column; gap: 14px; }
+    .rel-entry { position: relative; display: grid; grid-template-columns: 188px minmax(0, 1fr); column-gap: 16px; padding: 12px;
+      background: var(--card-bg); border-radius: 10px; box-shadow: var(--rel-shadow); overflow: hidden; transition: box-shadow 180ms ease, transform 180ms ease; }
+    @media (hover: hover) { .rel-entry:hover { box-shadow: var(--rel-shadow-2); transform: translateY(-1px); } }
+    .rel-venue { position: absolute; top: 0; left: 0; z-index: 3; padding: 4px 9px; border-radius: 0 0 5px 0; background: var(--card-bg);
+      font-size: 14px; font-weight: 700; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; color: var(--mark); pointer-events: none; }
+    .rel-fig { position: relative; align-self: stretch; min-height: 120px; border-radius: 10px; overflow: hidden; background: var(--card-bg); }
+    .rel-fig video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; z-index: 1; transition: opacity 220ms ease; }
+    .rel-fig video.is-active { opacity: 1; z-index: 2; }
+    .rel-fig video.is-leaving { opacity: 1; transition: none; }
+    .rel-title { display: block; margin-bottom: 4px; font-size: 15px; font-weight: 600; line-height: 1.42; color: var(--fg); text-decoration: none; }
+    .rel-title:hover { color: var(--mark); }
+    .rel-authors { margin: 0 0 6px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+    .rel-authors strong { font-weight: 600; color: var(--fg); }
+    .rel-authors a { color: inherit; text-decoration: none; }
+    .rel-authors a:hover { color: var(--mark); }
+    .rel-note { margin: 0 0 10px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+    .rel-links { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+    .rel-links a { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; background: var(--chip-bg); border-radius: 5px; color: var(--muted); text-decoration: none; }
+    .rel-links a svg { width: 12px; height: 12px; flex: none; opacity: .75; transform: translateY(1px); }
+    @media (hover: hover) { .rel-links a:hover { background: var(--mark); color: #fff; } .rel-links a:hover svg { opacity: 1; } }
+    @media (max-width: 720px) {
+      .rel-entry { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
+      .rel-fig { aspect-ratio: 16 / 9; min-height: 0; }
+    }
+    /* viewer hint card (as on the Shape from Radar page): shown until the first gesture, never takes the pointer */
+    .pane-hint { position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center;
+      background: color-mix(in srgb, var(--tile-bg) 45%, transparent); pointer-events: none; transition: opacity 350ms ease; }
+    .pane-hint.is-gone { opacity: 0; }
+    .pane-hint-card { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; color: #fff;
+      background: rgba(20, 21, 25, 0.72); box-shadow: 0 4px 16px rgba(0, 0, 0, .25); font-size: 0.85rem; line-height: 1.45; }
+    .pane-hint-card svg { width: 30px; height: 30px; flex: none; animation: hint-spin 2.4s ease-in-out infinite; }
+    .pane-hint-card b { font-weight: 600; }
+    @keyframes hint-spin { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-35deg); } }
+    @media (prefers-reduced-motion: reduce) { .pane-hint-card svg { animation: none; } }
     #viewer-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.9rem; }
 
     /* animated teaser: ONE wide stage (the scene). The method tiles dock in a column down
@@ -368,11 +411,11 @@
           </div>
           <div class="is-size-5 publication-authors">
             <span class="author-block">
-              <a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">Adnan Armouti</a><sup>1</sup><a class="orcid-link" href="https://orcid.org/0000-0002-4448-3089" target="_blank" rel="noopener"><i class="ai ai-orcid"></i></a>,</span>
+              <a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">Adnan Armouti</a><sup>1</sup><a class="orcid-link" href="https://orcid.org/0000-0002-4448-3089" target="_blank" rel="noopener" aria-label="ORCID"><i class="fab fa-orcid"></i></a>,</span>
             <span class="author-block">
-              <a href="https://adamgao1996.github.io" target="_blank" rel="noopener">Yixuan Gao</a><sup>1</sup><a class="orcid-link" href="https://orcid.org/0000-0003-1778-3104" target="_blank" rel="noopener"><i class="ai ai-orcid"></i></a>,</span>
+              <a href="https://adamgao1996.github.io" target="_blank" rel="noopener">Yixuan Gao</a><sup>1</sup><a class="orcid-link" href="https://orcid.org/0000-0003-1778-3104" target="_blank" rel="noopener" aria-label="ORCID"><i class="fab fa-orcid"></i></a>,</span>
             <span class="author-block">
-              <a href="https://rajalakshminandakumar.com/" target="_blank" rel="noopener">Rajalakshmi Nandakumar</a><sup>1</sup><a class="orcid-link" href="https://orcid.org/0000-0002-1601-148X" target="_blank" rel="noopener"><i class="ai ai-orcid"></i></a></span>
+              <a href="https://rajalakshminandakumar.com/" target="_blank" rel="noopener">Rajalakshmi Nandakumar</a><sup>1</sup><a class="orcid-link" href="https://orcid.org/0000-0002-1601-148X" target="_blank" rel="noopener" aria-label="ORCID"><i class="fab fa-orcid"></i></a></span>
           </div>
 
           <div class="is-size-5 publication-authors">
@@ -423,7 +466,7 @@
 
 
 <section class="section" id="teaser-anim-sec">
-  <div class="container is-max-desktop">
+  <div class="container is-max-widescreen">
     <div id="teaser-anim">
       <div class="t-stage" id="t-stage">
         <div id="t-scene"></div>
@@ -450,21 +493,21 @@
         <p class="t-apps-head">Applications</p>
         <figure class="t-app"><figcaption>Product-Agnostic Rendering</figcaption><img class="themed"
           data-light="./static/teaser/light/app_rendering.png?v=6" data-dark="./static/teaser/dark/app_rendering.png?v=6"
-          src="./static/teaser/light/app_rendering.png?v=6" alt="Product-agnostic rendering: ADC, CRP and RA from one fitted scene."></figure>
+          src="./static/teaser/light/app_rendering.png?v=6" alt="Product-agnostic rendering: ADC, CRP and RA from one fitted scene." width="1324" height="906"></figure>
         <figure class="t-app"><figcaption>Material Reconstruction</figcaption><img class="themed"
           data-light="./static/teaser/light/app_material.png?v=6" data-dark="./static/teaser/dark/app_material.png?v=6"
-          src="./static/teaser/light/app_material.png?v=6" alt="Material reconstruction: per-point relative permittivity."></figure>
+          src="./static/teaser/light/app_material.png?v=6" alt="Material reconstruction: per-point relative permittivity." width="1324" height="906"></figure>
         <figure class="t-app"><figcaption>Normal Estimation</figcaption><img class="themed"
           data-light="./static/teaser/light/app_normals.png?v=6" data-dark="./static/teaser/dark/app_normals.png?v=6"
-          src="./static/teaser/light/app_normals.png?v=6" alt="Normal estimation: per-point surface normals."></figure>
+          src="./static/teaser/light/app_normals.png?v=6" alt="Normal estimation: per-point surface normals." width="1324" height="906"></figure>
         <figure class="t-app"><figcaption>Novel View Synthesis</figcaption><img class="themed"
           data-light="./static/teaser/light/app_nvs.png?v=6" data-dark="./static/teaser/dark/app_nvs.png?v=6"
-          src="./static/teaser/light/app_nvs.png?v=6" alt="Novel view synthesis on held-out frames."></figure>
+          src="./static/teaser/light/app_nvs.png?v=6" alt="Novel view synthesis on held-out frames." width="1324" height="774"></figure>
         </div>
       </div>
       <div class="t-still"><img class="themed"
         data-light="./static/images/teaser_light.png?v=2" data-dark="./static/images/teaser_dark.png?v=3"
-        src="./static/images/teaser_light.png?v=2" alt="3DPS teaser (static fallback)."></div>
+        src="./static/images/teaser_light.png?v=2" alt="3DPS teaser (static fallback)." width="4260" height="2305"></div>
     </div>
     <p class="caption has-text-centered">
       Point primitives are pareto optimal for radar novel view synthesis. MC ray-tracing renderers are physically
@@ -479,28 +522,26 @@
 
 
 <section class="section">
-  <div class="container is-max-desktop">
+  <div class="container is-max-widescreen">
     <div class="abstract-box">
     <h2 class="title is-3 section-title">Abstract</h2>
     <p class="section-desc">
-      Solving novel view synthesis (NVS) for millimeter-wave (mmWave) radar requires a renderer that is
-      multi-viewpoint-tractable, physically faithful, and complex-valued. No prior method achieves these three
-      properties simultaneously. Physically based radar renderers must condition radar synthesis not only on
-      sensor pose, but also on the full antenna array geometry, waveform configuration, and beam patterns.
-      Differentiable Monte Carlo (MC) ray tracers implement the radar forward model directly with explicit
-      material modeling and complex outputs, but do not scale to the multi-view optimization NVS demands.
+      Solving novel view synthesis (NVS) for millimeter-wave (mmWave) radar requires a renderer that is physically
+      faithful, complex-valued, and multi-viewpoint-tractable. No prior method achieves these three properties
+      simultaneously. Differentiable Monte Carlo (MC) ray tracers implement the radar forward model directly with
+      explicit material modeling and complex outputs, but a joint fit across views takes over an hour per scene.
       Optical-NVS ports of NeRF, hash grids, and 3D Gaussians train fast but discard phase and replace explicit
       material modeling with opaque learned features, restricting them to power-only range&ndash;azimuth (RA)
-      magnitudes. We propose 3D Point Splatting (3DPS), the first differentiable point renderer for radar,
-      derived directly from the standard solid-angle form of the radar equation. Each oriented 3D point carries
-      an ITU-R&nbsp;P.2040 material model, evaluated in closed form, with the resulting complex phasor splatted
-      into range bins through a precomputed point spread function (PSF). Complex-valued output makes the
-      renderer product-agnostic: the same optimized scene yields ADC, complex range profile (CRP), and RA
-      outputs through standard FFT pipelines without retraining for each format. On six outdoor ColoRadar
-      scenes, 3DPS reaches <strong>0.587</strong> mean Pearson correlation on held-out RA images,
-      1.8&ndash;7.2&times; over RadarSplat, Radar Fields, and DART. Training takes &sim;3&nbsp;minutes per
-      scene on a single RTX&nbsp;4090, &sim;50&times; faster than the SOTA MC ray tracer&rsquo;s projected
-      per-scene cost.
+      magnitudes. We propose 3D Point Splatting (3DPS), the first differentiable point splatting renderer for radar,
+      derived directly from the standard solid-angle form of the radar equation. Each oriented 3D point carries a
+      material model built on ITU-R&nbsp;P.2040 permittivity and slab reflection, evaluated in closed form, with the
+      resulting complex phasor splatted into range bins through a precomputed point spread function (PSF). The
+      complex-valued output makes the renderer product-agnostic. The same optimized scene yields analog-to-digital
+      converter (ADC), complex range profile (CRP), and RA outputs through standard fast Fourier transform (FFT)
+      pipelines without retraining for each format. On six outdoor ColoRadar scenes, 3DPS reaches 0.587 mean Pearson
+      correlation on held-out RA images. This is between 1.7&times; and 5.2&times; the three optical-NVS baselines
+      (RadarSplat, Radar Fields, DART) and 1.3&times; the mmIR ray tracer at 1/25 of its wall-clock time. Training
+      takes approximately 3 minutes per scene on a single RTX&nbsp;4090.
     </p>
     </div>
   </div>
@@ -508,33 +549,34 @@
 
 
 <section class="section">
-  <div class="container is-max-desktop">
+  <div class="container is-max-widescreen">
     <h2 class="title is-3 section-title">Method Overview</h2>
-    <p class="section-desc wide">3DPS optimizes point primitives, the optimal design choice prescribed by the solid-angle radar rendering equation. Each carries position, normal, and ITU-R&nbsp;P.2040 material parameters, and is initialized from LiDAR. The forward model splats each point&rsquo;s complex phasor into its range bins through a precomputed 15-tap Hann-window point spread function, by evaluating antenna gain, the BSDF, and the geometric phase for each (TX, RX) pair in closed form. The result is a complex range profile, and standard FFTs make both the raw ADC and range&ndash;azimuth map accessible. Gradients from a range&ndash;azimuth loss flow back to every point&rsquo;s normal and material parameters.</p>
+    <p class="section-desc wide">3DPS optimizes point primitives, the optimal design choice prescribed by the solid-angle radar rendering equation. Each carries position, normal, and ITU-R&nbsp;P.2040 material parameters, and is initialized from LiDAR. The forward model splats each point&rsquo;s complex phasor into its range bins through a precomputed <span data-tex="sec/3_methods.tex">15</span>-tap Hann-window point spread function, by evaluating antenna gain, the BSDF, and the geometric phase for each (TX, RX) pair in closed form. The result is a complex range profile, and standard FFTs make both the raw ADC and range&ndash;azimuth map accessible. Gradients from a range&ndash;azimuth loss flow back to every point&rsquo;s normal and material parameters.</p>
     <div class="figure">
       <img class="themed" data-light="./static/images/overview_light.png?v=12"
            data-dark="./static/images/overview_dark.png?v=12" src="./static/images/overview_light.png?v=12"
-           alt="3DPS overview: the fitted scene and the radar's inputs feed geometry, normals and materials into four closed-form computations (antenna gain, BSDF, phase, range splat), producing a complex range profile from which the raw ADC and the range-azimuth map follow by standard FFTs; the loss is taken on the range-azimuth map.">
+           alt="3DPS overview: the fitted scene and the radar's inputs feed geometry, normals and materials into four closed-form computations (antenna gain, BSDF, phase, range splat), producing a complex range profile from which the raw ADC and the range-azimuth map follow by standard FFTs; the loss is taken on the range-azimuth map." width="4260" height="1512" loading="lazy">
     </div>
     <p class="caption has-text-centered">
       3DPS fits oriented points (positions, normals, and materials) by splatting them directly into the
       measured complex range profile, one invertible transform away from raw ADC. A joint eight-viewpoint
-      fit runs in 3.17&nbsp;min/scene against 77.59 for mmIR on a RTX&nbsp;4090 GPU.
+      fit runs in <span data-tex="sec/A_supplement.tex">3.02</span>&nbsp;min/scene against <span data-tex="sec/A_supplement.tex">77.58</span> for mmIR on a RTX&nbsp;4090 GPU.
     </p>
   </div>
 </section>
 
 
 <section class="section">
-  <div class="container is-max-desktop">
+  <div class="container is-max-widescreen">
     <h2 class="title is-3 section-title">Ray Tracing vs Splatting</h2>
-    <p class="section-desc wide">Ray tracing methods require LiDAR meshing, tracing for hit points, raw ADC samples per (TX, RX) pair per hit, and a range-profile transform. 3DPS keeps LiDAR points as scattering sites (no meshing or tracing) and splats these points onto the complex range profile directly (fewer scatter-adds). 3DPS fits eight viewpoints in 3.17&nbsp;min against 77.59 for mmIR on an RTX&nbsp;4090 GPU.</p>
+    <p class="section-desc wide">Ray tracing methods require LiDAR meshing, tracing for hit points, raw ADC samples per (TX, RX) pair per hit, and a range-profile transform. 3DPS keeps LiDAR points as scattering sites (no meshing or tracing) and splats these points onto the complex range profile directly (fewer scatter-adds). 3DPS fits eight viewpoints in <span data-tex="sec/A_supplement.tex">3.02</span>&nbsp;min against <span data-tex="sec/A_supplement.tex">77.58</span> for mmIR on an RTX&nbsp;4090 GPU.</p>
     <div class="ov-grid">
       <div class="ov-card">
         <video id="seq-rt" class="themed"
                data-light="./static/videos/pipeline_runtime_sync_light.mp4?v=1"
                data-dark="./static/videos/pipeline_runtime_sync_dark.mp4?v=1"
                src="./static/videos/pipeline_runtime_sync_light.mp4?v=1"
+               width="1920" height="1080" style="aspect-ratio:1920 / 1080"
                autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
         <div class="ov-label"><span class="cap-prob">Ray Tracing for ADC Synthesis</span></div>
       </div>
@@ -543,6 +585,7 @@
                data-light="./static/videos/runtime_splatting_sync_light.mp4?v=1"
                data-dark="./static/videos/runtime_splatting_sync_dark.mp4?v=1"
                src="./static/videos/runtime_splatting_sync_light.mp4?v=1"
+               width="1920" height="1080" style="aspect-ratio:1920 / 1080"
                autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
         <div class="ov-label"><span class="cap-imp">Splatting (3DPS)</span></div>
       </div>
@@ -552,13 +595,14 @@
 
 
 <section class="section">
-  <div class="container is-max-desktop">
+  <div class="container is-max-widescreen">
     <h2 class="title is-3 section-title">Training</h2>
-    <p class="section-desc wide">We train on six outdoor ColoRadar scenes, each with nine consecutive cascaded-radar poses along a real trajectory: eight poses are fitted jointly against one shared scene and the middle pose is held out entirely. The real raw capture at every training pose is the only supervision. Below, all eight views converge together over 500 iterations, mean |RA| correlation climbing from 0.226 to 0.842, with the four adaptive-density rounds visible as dips.</p>
+    <p class="section-desc wide">We train on six outdoor ColoRadar scenes, each with nine consecutive cascaded-radar poses along a real trajectory: eight poses are fitted jointly against one shared scene and the middle pose is held out entirely. The real raw capture at every training pose is the only supervision. Below, all eight views converge together over <span data-tex="sec/3_methods.tex">500</span> iterations, mean |RA| correlation climbing from 0.226 to 0.842, with the four adaptive-density rounds visible as dips.</p>
     <div class="figure">
       <video class="themed" data-light="./static/videos/nvs_protocol_light.mp4?v=2"
              data-dark="./static/videos/nvs_protocol_dark.mp4?v=2"
-             autoplay muted loop playsinline></video>
+             width="1920" height="1080" style="aspect-ratio:1920 / 1080"
+             autoplay muted loop playsinline preload="auto"></video>
     </div>
     <p class="caption has-text-centered">
       The eight training views of one scene, each measured map against 3DPS&rsquo;s render of it, as the joint
@@ -570,7 +614,7 @@
 
 
 <section class="section">
-  <div class="container is-max-desktop">
+  <div class="container is-max-widescreen">
     <h2 class="title is-3 section-title">3DPS Fits Explicit Scene and Sensor Representations</h2>
     <p class="section-desc wide">Each point stores a position, a surface normal and an ITU-R P.2040 material.
       Each viewpoint stores the radar's full array geometry and pose. Because the parameters are physical, one
@@ -621,7 +665,7 @@
       </div>
     </div>
     <p class="caption has-text-centered">
-      Each scene contains 20,000 oriented points, shown in grey by default or coloured by the fitted normal or
+      Each scene contains <span data-tex="sec/A_supplement.tex">20,000</span> oriented points, shown in grey by default or coloured by the fitted normal or
       the fitted relative permittivity &epsilon;&prime;<sub>r</sub>, against the translucent LiDAR mesh they were
       initialized from. Blue spheres are the fitted poses and the red one is withheld, each with a boresight
       arrow and a 67.8&deg;&nbsp;&times;&nbsp;19.8&deg; field of view. Selecting a pose shows its measured and
@@ -632,14 +676,14 @@
 
 
 <section class="section">
-  <div class="container is-max-desktop">
+  <div class="container is-max-widescreen">
     <h2 class="title is-3 section-title">Results: Sparse Novel View Synthesis</h2>
-    <p class="section-desc wide">On the held-out view, 3DPS reaches 0.587 mean RA correlation across the six outdoor scenes. The optical-NVS ports either lose all the energy or collapse it into a few lobes, while 3DPS reconstructs the dominant scatterers and resolves them along range and azimuth. mmIR, the SOTA ray tracing baseline, reaches 0.454. 3DPS is 1.3&times; more accurate on NVS, and about 24&times; faster.</p>
+    <p class="section-desc wide">On the held-out view, 3DPS reaches <span data-tex="tables/crp_adc_results.tex">0.587</span> mean RA correlation across the six outdoor scenes. The optical-NVS ports either lose all the energy or collapse it into a few lobes, while 3DPS reconstructs the dominant scatterers and resolves them along range and azimuth. mmIR, the SOTA ray tracing baseline, reaches <span data-tex="tables/crp_adc_results.tex">0.454</span>. 3DPS is <span data-tex="sec/0_abstract.tex">1.3</span>&times; more accurate on NVS, and about <span data-tex="sec/0_abstract.tex">25</span>&times; faster.</p>
     <div class="figure">
       <img class="themed" data-light="./static/images/results_racmp_light.png?v=1"
            data-dark="./static/images/results_racmp_dark.png?v=1"
            src="./static/images/results_racmp_light.png?v=1"
-           alt="Held-out range-azimuth maps: ground truth, 3DPS, RadarSplat, RadarFields, and DART across six ColoRadar scenes.">
+           alt="Held-out range-azimuth maps: ground truth, 3DPS, RadarSplat, RadarFields, and DART across six ColoRadar scenes." width="4260" height="3408" loading="lazy">
     </div>
     <p class="caption has-text-centered">
       The held-out view of each of the six ColoRadar scenes, identical normalization across
@@ -650,6 +694,65 @@
 </section>
 
 
+
+
+<!-- BibTeX: OpenReview's own export for forum d7DxwkjIJi (NeurIPS 2026 poster), verbatim -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 section-title">BibTeX</h2>
+    <div class="bib-wrap">
+      <button id="bib-copy" class="chip" type="button" aria-label="Copy BibTeX">Copy</button>
+      <pre id="bibtex"><code>@inproceedings{
+armouti2026d,
+title={3D Point Splatting for mmWave Radar Novel View Synthesis},
+author={Adnan Armouti and Yixuan Gao and Rajalakshmi Nandakumar},
+booktitle={The Fortieth Annual Conference on Neural Information Processing Systems},
+year={2026},
+url={https://openreview.net/forum?id=d7DxwkjIJi}
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+
+<!-- Related Work: the tiles of the author's personal page, as on the Shape from Radar page; most recent first (PPS, 4DPS, mmIR) -->
+<section class="section" id="related">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 section-title">Related Work</h2>
+    <div class="rel-list">
+    <article class="rel-entry">
+      <span class="rel-venue">Preprint 2026</span>
+      <div class="rel-fig"><video class="rel-clip is-active" data-light="./static/related/sfr/sfr_a_capture_light.mp4" data-dark="./static/related/sfr/sfr_a_capture_dark.mp4" data-light-poster="./static/related/sfr/sfr_a_capture_light_poster.jpg" data-dark-poster="./static/related/sfr/sfr_a_capture_dark_poster.jpg" src="./static/related/sfr/sfr_a_capture_light.mp4" poster="./static/related/sfr/sfr_a_capture_light_poster.jpg" width="476" height="400" style="aspect-ratio:476 / 400" muted playsinline preload="metadata" aria-hidden="true"></video><video class="rel-clip" data-light="./static/related/sfr/sfr_b_geometry_light.mp4" data-dark="./static/related/sfr/sfr_b_geometry_dark.mp4" data-light-poster="./static/related/sfr/sfr_b_geometry_light_poster.jpg" data-dark-poster="./static/related/sfr/sfr_b_geometry_dark_poster.jpg" src="./static/related/sfr/sfr_b_geometry_light.mp4" poster="./static/related/sfr/sfr_b_geometry_light_poster.jpg" width="476" height="400" style="aspect-ratio:476 / 400" muted playsinline preload="metadata" aria-hidden="true"></video></div>
+      <div class="rel-body">
+        <a class="rel-title" href="https://shape-from-radar.github.io/" target="_blank" rel="noopener">Shape from Radar: Panoramic Point Splatting for 3D Geometry and Novel Views from Rotating mmWave Radar Apertures</a>
+        <p class="rel-authors"><a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">Adnan Armouti</a>, <a href="https://rajalakshminandakumar.com/" target="_blank" rel="noopener">Rajalakshmi Nandakumar</a></p>
+        <p class="rel-note">The first splatting renderer for raw rotating radar: our method recovers 3D geometry and synthesizes novel views.</p>
+        <nav class="rel-links"><a href="https://shape-from-radar.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8 8 0 0 1 18.9 8ZM12 4.04c.64.93 1.19 2.2 1.5 3.96h-3c.31-1.76.86-3.03 1.5-3.96ZM4.26 14a8 8 0 0 1 0-4h3.38a16.6 16.6 0 0 0 0 4Zm.84 2h2.95c.32 1.3.78 2.5 1.38 3.56A8 8 0 0 1 5.1 16Zm2.95-8H5.1a8 8 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.05 8ZM12 19.96c-.64-.93-1.19-2.2-1.5-3.96h3c-.31 1.76-.86 3.03-1.5 3.96ZM13.8 14h-3.6a14.4 14.4 0 0 1 0-4h3.6a14.4 14.4 0 0 1 0 4Zm.77 5.56c.6-1.06 1.06-2.26 1.38-3.56h2.95a8 8 0 0 1-4.33 3.56ZM16.36 14a16.6 16.6 0 0 0 0-4h3.38a8 8 0 0 1 0 4Z"/></svg>project page</a></nav>
+      </div>
+    </article>
+    <article class="rel-entry">
+      <span class="rel-venue">arXiv 2026</span>
+      <div class="rel-fig"><video class="rel-clip is-active" data-light="./static/related/4dps/4dps_a_scene_light.mp4" data-dark="./static/related/4dps/4dps_a_scene_dark.mp4" data-light-poster="./static/related/4dps/4dps_a_scene_light_poster.jpg" data-dark-poster="./static/related/4dps/4dps_a_scene_dark_poster.jpg" src="./static/related/4dps/4dps_a_scene_light.mp4" poster="./static/related/4dps/4dps_a_scene_light_poster.jpg" width="476" height="400" style="aspect-ratio:476 / 400" muted playsinline preload="metadata" aria-hidden="true"></video><video class="rel-clip" data-light="./static/related/4dps/4dps_b_md_light.mp4" data-dark="./static/related/4dps/4dps_b_md_dark.mp4" data-light-poster="./static/related/4dps/4dps_b_md_light_poster.jpg" data-dark-poster="./static/related/4dps/4dps_b_md_dark_poster.jpg" src="./static/related/4dps/4dps_b_md_light.mp4" poster="./static/related/4dps/4dps_b_md_light_poster.jpg" width="476" height="400" style="aspect-ratio:476 / 400" muted playsinline preload="metadata" aria-hidden="true"></video></div>
+      <div class="rel-body">
+        <a class="rel-title" href="https://4d-point-splatting.github.io/" target="_blank" rel="noopener">4D Point Splatting for mmWave Radar Micro-Doppler Differentiable Rendering and Novel Motion Synthesis</a>
+        <p class="rel-authors"><a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">Adnan Armouti</a>, <a href="https://thooomasqian.github.io/" target="_blank" rel="noopener">Guanyue Qian</a>, <a href="https://rajalakshminandakumar.com/" target="_blank" rel="noopener">Rajalakshmi Nandakumar</a></p>
+        <p class="rel-note">The first differentiable point splatting renderer to fit a moving person to a real radar capture: points carrying material, normal and velocity splat into range and Doppler bins, so the micro-Doppler matches the recording.</p>
+        <nav class="rel-links"><a href="https://4d-point-splatting.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8 8 0 0 1 18.9 8ZM12 4.04c.64.93 1.19 2.2 1.5 3.96h-3c.31-1.76.86-3.03 1.5-3.96ZM4.26 14a8 8 0 0 1 0-4h3.38a16.6 16.6 0 0 0 0 4Zm.84 2h2.95c.32 1.3.78 2.5 1.38 3.56A8 8 0 0 1 5.1 16Zm2.95-8H5.1a8 8 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.05 8ZM12 19.96c-.64-.93-1.19-2.2-1.5-3.96h3c-.31 1.76-.86 3.03-1.5 3.96ZM13.8 14h-3.6a14.4 14.4 0 0 1 0-4h3.6a14.4 14.4 0 0 1 0 4Zm.77 5.56c.6-1.06 1.06-2.26 1.38-3.56h2.95a8 8 0 0 1-4.33 3.56ZM16.36 14a16.6 16.6 0 0 0 0-4h3.38a8 8 0 0 1 0 4Z"/></svg>project page</a><a href="https://arxiv.org/abs/2611.08342" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 2 4.5 4.5H14ZM8 13h8v1.5H8Zm0 3.5h8V18H8Z"/></svg>paper</a></nav>
+      </div>
+    </article>
+    <article class="rel-entry">
+      <span class="rel-venue">ECCV 2026</span>
+      <div class="rel-fig"><video class="rel-clip is-active" data-light="./static/related/mmir/mmir_a_raytrace.mp4" data-dark="./static/related/mmir/mmir_a_raytrace_dark.mp4" data-light-poster="./static/related/mmir/mmir_a_raytrace_poster.jpg" data-dark-poster="./static/related/mmir/mmir_a_raytrace_dark_poster.jpg" src="./static/related/mmir/mmir_a_raytrace.mp4" poster="./static/related/mmir/mmir_a_raytrace_poster.jpg" width="476" height="400" style="aspect-ratio:476 / 400" muted playsinline preload="metadata" aria-hidden="true"></video><video class="rel-clip" data-light="./static/related/mmir/mmir_b_dense.mp4" data-dark="./static/related/mmir/mmir_b_dense_dark.mp4" data-light-poster="./static/related/mmir/mmir_b_dense_poster.jpg" data-dark-poster="./static/related/mmir/mmir_b_dense_dark_poster.jpg" src="./static/related/mmir/mmir_b_dense.mp4" poster="./static/related/mmir/mmir_b_dense_poster.jpg" width="476" height="400" style="aspect-ratio:476 / 400" muted playsinline preload="metadata" aria-hidden="true"></video></div>
+      <div class="rel-body">
+        <a class="rel-title" href="https://mmwave-inverse-rendering.github.io/" target="_blank" rel="noopener">mmIR: Frequency-Space Inverse Rendering for 3D Millimeter-Wave Radar ADC Synthesis</a>
+        <p class="rel-authors"><a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">Adnan Armouti</a>, <a href="https://adamgao1996.github.io/" target="_blank" rel="noopener">Yixuan Gao</a>, <a href="https://rajalakshminandakumar.com/" target="_blank" rel="noopener">Rajalakshmi Nandakumar</a></p>
+        <p class="rel-note">The first FMCW radar inverse renderer that fits a differentiable, physics-based ray tracing forward model to real captures, then re-renders from dense virtual apertures to synthesise high-resolution 3D radar data.</p>
+        <nav class="rel-links"><a href="https://mmwave-inverse-rendering.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8 8 0 0 1 18.9 8ZM12 4.04c.64.93 1.19 2.2 1.5 3.96h-3c.31-1.76.86-3.03 1.5-3.96ZM4.26 14a8 8 0 0 1 0-4h3.38a16.6 16.6 0 0 0 0 4Zm.84 2h2.95c.32 1.3.78 2.5 1.38 3.56A8 8 0 0 1 5.1 16Zm2.95-8H5.1a8 8 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.05 8ZM12 19.96c-.64-.93-1.19-2.2-1.5-3.96h3c-.31 1.76-.86 3.03-1.5 3.96ZM13.8 14h-3.6a14.4 14.4 0 0 1 0-4h3.6a14.4 14.4 0 0 1 0 4Zm.77 5.56c.6-1.06 1.06-2.26 1.38-3.56h2.95a8 8 0 0 1-4.33 3.56ZM16.36 14a16.6 16.6 0 0 0 0-4h3.38a8 8 0 0 1 0 4Z"/></svg>project page</a><a href="https://doi.org/10.1007/978-3-032-37359-5_9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 2 4.5 4.5H14ZM8 13h8v1.5H8Zm0 3.5h8V18H8Z"/></svg>paper</a><a href="https://github.com/adnan-armouti/mmWave-Inverse-Rendering" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>code</a><a href="https://www.youtube.com/watch?v=UjcEwDx3bns" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6Z"/></svg>video</a><a href="https://drive.google.com/file/d/1E5c7vM5N7udhou3jiCmoKmwWtcAGs6Rg/view?usp=sharing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 14H4l3.5-4.5 2.5 3L13.5 12Zm-11-7.5a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5Z"/></svg>poster</a></nav>
+      </div>
+    </article>
+    </div>
+  </div>
+</section>
 
 </div>
 
@@ -666,6 +769,10 @@
             <a href="./LICENSE">Cornell University license</a> (CTL docket 12012).
             For commercial use, contact Cornell&rsquo;s Center for Technology Licensing
             (<a href="mailto:ctl-connect@cornell.edu">ctl-connect@cornell.edu</a>).
+          </p>
+          <p style="font-size: 0.8rem; color: var(--muted);">
+            Radar data: <a href="https://arpg.colorado.edu/coloradar/" target="_blank" rel="noopener">ColoRadar</a>
+            (Kramer et al., IJRR 2022, <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache 2.0</a>).
           </p>
           <p style="font-size: 0.8rem; color: var(--muted);">
             Page template adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
@@ -802,8 +909,11 @@
   })();
 </script>
 
-<script type="module" src="./static/js/viewer.js?v=10"></script>
-<script type="module" src="./static/js/teaser.js?v=35"></script>
+<script src="./static/js/related.js?v=1"></script>
+<script src="./static/js/bib_copy.js?v=1"></script>
+<script src="./static/js/viewer_hint.js?v=2"></script>
+<script type="module" src="./static/js/viewer.js?v=11"></script>
+<script type="module" src="./static/js/teaser.js?v=36"></script>
 
 </body>
 </html>

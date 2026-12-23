@@ -349,6 +349,25 @@ function start() {
   controls.addEventListener('start', dimOn);
   controls.addEventListener('end', dimOff);
 
+  // Until the reader's first gesture (viewer_hint.js sets window.tdpsViewerDemo = false), the camera sways around its
+  // starting view: orbit +-20 deg, zoom +-8 %, a small pan, 7 s period (as on the Shape from Radar page). Loading a scene
+  // re-bases the sway on that scene's starting view. Skipped for readers who ask for reduced motion; the view stays
+  // wherever the sway left it.
+  let demoBase = null, demoT0 = 0;
+  const demoOn = () => window.tdpsViewerDemo !== false && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function demo() {
+    if (!demoOn() || !data) { demoBase = null; return; }
+    if (!demoBase) { demoBase = { pos: camera.position.clone(), tgt: controls.target.clone() }; demoT0 = performance.now(); }
+    const t = (performance.now() - demoT0) / 1000, w = 2 * Math.PI / 7;
+    const ang = 0.35 * Math.sin(w * t), zoom = 1 + 0.08 * Math.sin(w * t * 0.5 + Math.PI / 2) - 0.08, pan = 0.03 * Math.sin(w * t * 0.75);
+    const off = demoBase.pos.clone().sub(demoBase.tgt), d = off.length();
+    off.applyAxisAngle(new THREE.Vector3(0, 1, 0), ang).multiplyScalar(zoom);
+    const side = new THREE.Vector3().crossVectors(off, new THREE.Vector3(0, 1, 0)).normalize().multiplyScalar(pan * d);
+    const tgt = demoBase.tgt.clone().add(side);
+    controls.target.copy(tgt); camera.position.copy(tgt.clone().add(off)); camera.lookAt(tgt);
+  }
+  window.tdpsViewerCamPos = () => camera.position.toArray();   // read by tools/shoot.py
+
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   function pick(ev) {
     const t = ev.changedTouches ? ev.changedTouches[0] : ev;
@@ -427,6 +446,7 @@ function start() {
       controls.target.copy(c);
       camera.position.set(c.x + span * 0.35, c.y + span * 0.30, c.z + span * 0.75);
       controls.update();
+      demoBase = null;                                   // sway around this scene's starting view
       colourPoints();
       loading.style.display = 'none';
     } catch (err) {
@@ -464,6 +484,7 @@ function start() {
   (function tick() {
     requestAnimationFrame(tick);
     controls.update();
+    demo();
     renderer.render(scene, camera);
   })();
 }

@@ -1164,11 +1164,11 @@ function boot() {
                                             polygonOffset: true, polygonOffsetFactor: 3, polygonOffsetUnits: 3 });
     PG.surf.add(new THREE.Mesh(sg, surfMat));
     // methods: emission spheres (baselines DIM_TEXT 1.7, mmIR amber 1.7,
-    // 3DPS NORMAL_COLOR 2.4 and x1.15); hollow = no measured memory, alpha 0.32
+    // 3DPS NORMAL_COLOR 2.4 and x1.15); hollow = no measured memory, alpha 0.32 (none in the v2 table)
     const R = 0.20;
     for (const m of pdata.methods) {
       const ours = m.name === pdata.ours;
-      const hollow = m.gb === null || m.name === 'mmIR';
+      const hollow = m.gb === null;
       const base = ours ? C.ours : (m.name === 'mmIR' ? AMBER : C.dim);
       const g = new THREE.Group();
       // no measured memory -> sit it where the FIT puts it, not on the
@@ -1524,7 +1524,7 @@ function boot() {
   Promise.all([
     fetch(`./static/viewer/${SCENE}.json`).then((r) => r.json()),
     fetch(`./static/viewer/${SCENE}.bin`).then((r) => r.arrayBuffer()),
-    fetch('./static/data/pareto.json').then((r) => r.json()),
+    fetch('./static/data/pareto.json?v=2').then((r) => r.json()),
     fetch('./static/data/antenna_mmwcas.json').then((r) => r.json()),
   ]).then(([meta, buf, pd, ant]) => {
     pdata = pd; ANT = ant;
