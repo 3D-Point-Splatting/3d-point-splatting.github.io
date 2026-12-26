@@ -2,7 +2,37 @@
 // personal page; the pair plays only while on screen, and follows the page theme (light/dark sources and posters).
 (function () {
   function theme() { return document.documentElement.getAttribute('data-theme') || 'light'; }
-  function play(v) { v.muted = true; try { if (v.readyState >= 1) v.currentTime = 0; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  // iOS, and phones in Low Power Mode, refuse play() until the page has been touched, sometimes without rejecting. A
+  // refusal arms a retry on the next touch anywhere, which restarts the tiles then on screen (as on the personal page).
+  function onScreen(el) {
+    var r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < innerHeight && Math.min(r.right, innerWidth) - Math.max(r.left, 0) > r.width / 4;
+  }
+  var armed = false;
+  function retry() {
+    if (armed) return;
+    armed = true;
+    function go() {
+      armed = false;
+      ['touchstart', 'touchend', 'click'].forEach(function (e) { window.removeEventListener(e, go); });
+      // every clip is started and stopped at once first: iOS lets a clip play later only if it was played in a touch
+      boxes.forEach(function (b) {
+        b.querySelectorAll('video').forEach(function (v) { v.muted = true; var q = v.play(); if (q && q.catch) q.catch(function () {}); v.pause(); });
+      });
+      boxes.forEach(function (b) { if (onScreen(b)) b._start(); });
+    }
+    ['touchstart', 'touchend', 'click'].forEach(function (e) { window.addEventListener(e, go, { passive: true }); });
+  }
+  function play(v) {
+    v.muted = true;
+    try { if (v.readyState >= 1) v.currentTime = 0; } catch (e) {}
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {
+      v.addEventListener('canplay', function () { var q = v.play(); if (q && q.catch) q.catch(retry); }, { once: true });
+      retry();
+    });
+    setTimeout(function () { if (v.paused && v.classList.contains('is-active') && onScreen(v)) retry(); }, 1200);
+  }
   function source(v) {
     var t = theme(), src = v.getAttribute('data-' + t), poster = v.getAttribute('data-' + t + '-poster');
     if (poster) v.setAttribute('poster', poster);
@@ -42,9 +72,6 @@
     });
   }, { threshold: 0.25 });
   boxes.forEach(function (b) { io.observe(b); });
-  ['touchstart', 'click'].forEach(function (ev) {
-    window.addEventListener(ev, function () { boxes.forEach(function (b) { if (b.dataset.visible === '1') b._start(); }); }, { once: true, passive: true });
-  });
 })();
 
 // Phones: the tiles as a reel, as on the author's personal page. One card at a time, moving on by itself while its bar
